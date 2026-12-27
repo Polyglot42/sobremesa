@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sobremesa</title>
+<meta name="theme-color" content="#0b5f66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sobremesa">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{--bg:#eef5f3;--card:#fff;--ink:#10302f;--soft:#4b6664;--line:#cfdfdb;--sea:#0b5f66;--bugambilia:#b01657;--leaf:#3d6b1f;--dusk:#5a3f91;--sol:#f5b51b;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1f20;--card:#143032;--ink:#e9f4f1;--soft:#a3bfbb;--line:#29494a;--sea:#5cc4c9;--bugambilia:#ff86b4;--leaf:#a5d67c;--dusk:#c0a8f5;--on:#0b1f20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(104px + env(safe-area-inset-bottom))}
+h1{font-size:2.1rem;line-height:1.1;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:26px 0 10px}
+p{margin:0 0 12px}.soft{color:var(--soft)}.small{font-size:.9rem}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 15px;text-align:left}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.main{background:var(--sea);color:var(--on);border-color:var(--sea);font-weight:650;text-align:center}
+.wide{display:block;width:100%;margin-bottom:10px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.row>button{text-align:center}.even>button{flex:1}
+.panel{background:var(--card);border-radius:18px;padding:20px;margin:14px 0}
+.es{font-size:1.5rem;line-height:1.28;font-weight:650;letter-spacing:-.01em;margin:0 0 8px;overflow-wrap:break-word}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:10px 0;scrollbar-width:none}
+.chips button{white-space:nowrap;border-radius:99px;padding:6px 15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.world{display:grid;grid-template-columns:8px 1fr auto;gap:14px;align-items:center;width:100%;margin-bottom:9px}
+.world i{width:8px;height:38px;border-radius:6px}.world b,.world span{display:block}
+.note{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;color:var(--soft)}
+.ok{border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}.no{border-color:var(--bugambilia);box-shadow:inset 0 0 0 1px var(--bugambilia)}
+.miss{color:var(--bugambilia);text-decoration:underline}.hit{color:var(--leaf)}
+.me{margin:14px 0 14px 34px;border-radius:18px 18px 4px 18px;background:var(--sea);color:var(--on);padding:12px 16px}.me p{margin:0}
+.fb{margin:-6px 0 14px 34px;color:var(--soft);font-size:.92rem}
+.live{background:var(--bugambilia)!important;color:var(--on)!important;border-color:var(--bugambilia)!important}
+audio{width:100%;margin-top:8px}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav div{max-width:620px;margin:auto;display:flex}
+nav button{flex:1;border:0;background:none;text-align:center;padding:4px 1px;font-size:.8rem;border-radius:10px;color:var(--soft)}
+nav button[aria-current=page]{color:var(--sea);font-weight:700}nav svg{display:block;margin:0 auto 1px;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.picado{display:block;width:calc(100% + 36px);margin:-18px -18px 14px;height:auto}
+label{display:block;margin:14px 0 5px;font-weight:600}select,input,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="Sections"><div id="nav"></div></nav>
+<script>
+const WORLDS = {
+  pueblo: { name: "El pueblo", en: "Town life", color: "var(--sea)" },
+  clinica: { name: "El consultorio", en: "Clinic & integration", color: "var(--bugambilia)" },
+  cocina: { name: "La cocina", en: "Kitchen & market", color: "var(--leaf)" },
+  hondo: { name: "Lo hondo", en: "Deep conversation", color: "var(--dusk)" },
+  mias: { name: "Mis frases", en: "Your own phrases", color: "var(--ink)" }
+};
+
+const CARDS = {
+pueblo: [
+["¿Qué onda? ¿Cómo has estado?","Hey, what's up? How have you been?","Qué onda is friendly and informal. With elders, use ¿Cómo ha estado?"],
+["Ahorita vengo, no me tardo.","I'll be right back, I won't be long.","Ahorita is elastic: now, soon, or possibly never. Tone tells you which."],
+["¿Te late si vamos por un café?","Do you feel like going for a coffee?","Me late = I like the idea. Literally, it beats for me."],
+["Vivo a la vuelta de la plaza.","I live just around the corner from the plaza.","A la vuelta = around the corner."],
+["¿Me echas la mano con esto?","Can you give me a hand with this?","Echar la mano is the usual Mexican form of 'lend a hand'."],
+["Ya mero llego, estoy a dos cuadras.","I'm almost there, I'm two blocks away.","Ya mero = almost. The present tense covers the near future."],
+["Híjole, se me hizo tarde.","Oh gosh, I'm running late.","Se me hizo tarde: lateness happened to me. Softer than taking the blame."],
+["Qué padre que hayas venido.","How great that you came.","An emotional reaction + que triggers the subjunctive: hayas venido."],
+["¿Mande? No te alcancé a oír.","Pardon? I didn't quite hear you.","Mande is polite in Mexico. Alcanzar a = manage to."],
+["¿Me lo puedes repetir más despacito, porfa?","Can you say that again a bit slower, please?","The -ito softens the request as well as the speed."],
+["Perdón, se me fue la onda.","Sorry, I lost my train of thought.","A very natural rescue phrase when your mind goes blank."],
+["No manches, ¿en serio?","No way, seriously?","The family-friendly cousin of a much ruder phrase."],
+["Me cae muy bien tu hermana.","I really like your sister.","Caer bien = to like someone as a person. Me gusta would suggest attraction."],
+["A ver si nos vemos el fin.","Let's see if we get together this weekend.","El fin = el fin de semana."],
+["Se fue la luz en toda la calle.","The power went out on the whole street.","La luz means electricity here."],
+["¿Sabes de alguien que arregle refrigeradores?","Do you know anyone who fixes refrigerators?","Subjunctive (arregle) because this person may not exist yet."],
+["Hoy hay un chorro de gente.","There are loads of people today.","Un chorro de = a ton of, informal."],
+["Te agradezco mucho que me hayas invitado.","I really appreciate you inviting me.","Agradecer que + subjunctive."],
+["Llevo años viviendo aquí y todavía me pierdo con las bromas.","I've lived here for years and I still get lost with the jokes.","Llevar + time + -ando/-iendo = have been doing."],
+["Órale pues, ahí nos vemos.","All right then, see you around.","Ahí nos vemos is often shortened to ai nos vemos."],
+["No te preocupes, no hay bronca.","Don't worry, it's no problem.","Bronca = hassle or trouble."],
+["Me da pena preguntar, pero ¿cómo te llamabas?","I'm embarrassed to ask, but what was your name again?","In Mexico pena is embarrassment, more than sorrow."],
+["Ni modo, así es la vida.","Oh well, that's life.","Ni modo is acceptance in two words. The Stoics would approve."],
+["¿Ustedes de dónde se conocen?","How do you all know each other?","A good way into a group conversation."],
+["Me sacaste de onda con lo que dijiste.","What you said threw me off.","Sacar de onda = to confuse or unsettle."]
+],
+clinica: [
+["¿Qué lo trae por aquí?","What brings you here? (formal, to a man)","La trae to a woman, te trae if informal."],
+["¿Está tomando algún medicamento en este momento?","Are you taking any medication at the moment?","Tomar for medicines. Never coger in Mexico."],
+["¿Cuándo fue la última vez que consumió?","When was the last time you used?","Consumir is the neutral clinical verb for substance use."],
+["Nadie la va a juzgar; necesitamos saber todo lo que ha tomado.","Nobody will judge you; we need to know everything you've taken.","Todo lo que = everything that."],
+["¿Tiene antecedentes de problemas del corazón?","Do you have a history of heart problems?","Antecedentes = history, for medical and family background."],
+["Vamos a hacerle un electrocardiograma antes de empezar.","We're going to do an ECG before starting.","Often shortened to un electro."],
+["Le vamos a tomar la presión y el pulso.","We're going to take your blood pressure and pulse.","Spanish says la presión, not su presión: the le shows whose it is."],
+["¿Siente palpitaciones, mareo o dolor en el pecho?","Do you feel palpitations, dizziness or chest pain?","Pecho = chest. Mareo also covers motion sickness."],
+["Avísenos en cuanto sienta algo raro.","Let us know as soon as you feel anything odd.","En cuanto + subjunctive for something still to happen."],
+["¿Ha tenido convulsiones alguna vez?","Have you ever had seizures?","Alguna vez = ever."],
+["Es posible que sienta náuseas.","You may feel nauseous.","Es posible que + subjunctive."],
+["Voy a estar aquí contigo todo el tiempo.","I'll be here with you the whole time.","Contigo is always one word."],
+["No tienes que explicarlo todavía.","You don't have to explain it yet.","No tienes que = don't have to. It doesn't mean must not."],
+["¿Qué fue lo que más te movió de la experiencia?","What moved you most about the experience?","Mover works for emotional stirring, as in English."],
+["¿Cómo te cayó lo que te dije?","How did what I said land with you?","Caer again: how it fell on you."],
+["Date permiso de sentirlo.","Give yourself permission to feel it.","Da + te = date."],
+["¿En qué parte del cuerpo lo sientes?","Where in your body do you feel it?","The preposition moves to the front: ¿en qué…?"],
+["Me quedé pensando en lo que me contaste la vez pasada.","I kept thinking about what you told me last time.","Quedarse + -ando = to keep on doing. Pensar en = think about."],
+["¿Con quién cuentas cuando regreses a casa?","Who can you count on when you go home?","Cuando + subjunctive (regreses) for the future."],
+["Una recaída no borra lo que has avanzado.","A relapse doesn't erase the progress you've made.","Recaída = relapse, literally a falling again."],
+["El síndrome de abstinencia puede durar varios días.","Withdrawal can last several days.","Abstinencia alone can also mean abstinence, so síndrome de helps."],
+["¿Qué te gustaría llevarte de esta conversación?","What would you like to take with you from this conversation?","Llevarse = to take away with you."],
+["Si en algún momento quieres parar, paramos.","If at any point you want to stop, we stop.","Present + present makes it a firm promise."],
+["Lo que me cuentes se queda entre nosotros, salvo que haya un riesgo.","What you tell me stays between us, unless there is a risk.","Salvo que + subjunctive = unless."],
+["Le voy a repetir lo que entendí, para asegurarme.","I'm going to repeat back what I understood, to make sure.","Worth having ready for any conversation where precision matters."]
+],
+cocina: [
+["¿A cómo está el kilo de jitomate?","How much is a kilo of tomatoes?","¿A cómo está? is for prices that change daily. Jitomate = red tomato."],
+["¿Me da medio kilo de tomate verde, por favor?","Can I have half a kilo of tomatillos, please?","Tomate verde = tomatillo in much of Mexico."],
+["¿Qué está de temporada ahorita?","What's in season right now?","De temporada = in season."],
+["¿Este pescado es de hoy?","Is this fish from today?","Alive it's a pez; once caught it's pescado."],
+["¿Me lo puede filetear, sin piel?","Can you fillet it for me, without the skin?","Me lo = it for me."],
+["¿Me lo deja a quince?","Would you let me have it for fifteen?","Gentle bargaining. Dejar a + price."],
+["Pica la cebolla finita y sofríela a fuego lento.","Chop the onion finely and sauté it over low heat.","Sofríe + la: the command takes the pronoun on the end."],
+["Tuesta los chiles sin que se quemen.","Toast the chiles without letting them burn.","Sin que + subjunctive."],
+["Remoja los frijoles desde la noche anterior.","Soak the beans from the night before.","Remojar = to soak."],
+["Deja que hierva la salsa y luego bájale al fuego.","Let the salsa boil, then turn down the heat.","Hierva is the subjunctive of hervir. Bájale is the very Mexican -le."],
+["Le falta tantita sal.","It needs a tiny bit of salt.","Faltar works like gustar: salt is lacking to it."],
+["Se me pasó la mano con la sal.","I went overboard with the salt.","Literally, my hand slipped past."],
+["Se me quemó el arroz.","I burned the rice (it burned on me).","The accidental se: things happen to you."],
+["¿Hay algo que no coman?","Is there anything you all don't eat?","Subjunctive (coman) because the thing is unknown."],
+["Como pescado, pero no como carne ni pollo.","I eat fish, but I don't eat meat or chicken.","Carne often means beef only, so naming chicken avoids surprises."],
+["¿Los frijoles llevan manteca?","Do the beans have lard in them?","Llevar = to contain, for ingredients."],
+["Sí pica, pero no tanto.","It is spicy, but not that much.","Picar = to be spicy. Caliente is only temperature."],
+["¿Para cuántas personas va a ser la cena?","How many people will dinner be for?","Ser for events."],
+["Necesito que la cocina esté libre desde las cuatro.","I need the kitchen to be free from four o'clock.","Necesitar que + subjunctive."],
+["Sírvanse con confianza, están en su casa.","Help yourselves, make yourselves at home.","Con confianza = without holding back."],
+["Muele las especias en el molcajete.","Grind the spices in the molcajete.","Moler changes o to ue: muele."],
+["¿Me guarda dos manojos de cilantro para el viernes?","Could you set aside two bunches of cilantro for Friday?","Manojo = bunch. Para marks the deadline."],
+["Agrega el epazote casi al final.","Add the epazote near the end.","Epazote comes from Nahuatl epazotl."],
+["Quedó riquísimo, ¿me pasas la receta?","It turned out delicious, will you share the recipe?","Quedar = to turn out."],
+["La masa está muy seca; échale un chorrito de agua.","The dough is too dry; add a splash of water.","Echar is the all-purpose kitchen verb."]
+],
+hondo: [
+["Anoche soñé con mi abuela.","Last night I dreamed about my grandmother.","Soñar con: in Spanish you dream with someone."],
+["¿Qué crees que pase cuando morimos?","What do you think happens when we die?","The subjunctive (pase) leaves the question open. Common in Mexico."],
+["No es que no crea; es que no estoy segura.","It's not that I don't believe; it's that I'm not sure.","No es que + subjunctive, es que + indicative."],
+["Me di cuenta de que le tenía miedo al silencio.","I realized I was afraid of silence.","Darse cuenta = realize. Realizar means carry out."],
+["Hay cosas que solo se entienden con el cuerpo.","There are things you only understand with the body.","Impersonal se: are understood."],
+["Lo que uno no mira en sí mismo lo ve en los demás.","What we don't look at in ourselves, we see in others.","Uno = one. A handy line for talking about projection."],
+["Por más que lo pienso, no le encuentro sentido.","However much I think about it, I can't make sense of it.","Por más que = no matter how much."],
+["Ojalá pudiera verlo como tú.","I wish I could see it the way you do.","Ojalá, from Arabic, means God willing. Past subjunctive = unlikely wish."],
+["Si hubiera sabido, habría hecho las cosas de otra manera.","If I had known, I would have done things differently.","In speech you'll also hear hubiera hecho in the second half."],
+["Depende de cómo lo mires.","It depends on how you look at it.","Depender de, never depender en."],
+["En el fondo, todos buscamos pertenecer.","Deep down, we are all looking to belong.","En el fondo = at bottom, deep down."],
+["Me cuesta soltar el control.","I find it hard to let go of control.","Me cuesta + infinitive = it's hard for me to."],
+["Cada pueblo cuenta el origen del mundo a su manera.","Every people tells the origin of the world in its own way.","Pueblo is both a town and a people."],
+["Para los wixaritari, el venado, el maíz y el peyote están unidos.","For the Wixaritari, the deer, maize and peyote are joined.","Wixaritari is the plural of Wixárika, the name Huichol people use for themselves."],
+["El duelo no se supera; se aprende a cargarlo.","You don't get over grief; you learn to carry it.","Duelo is grief, and also a duel."],
+["¿Qué te quita el sueño últimamente?","What's keeping you up at night lately?","Sueño is both sleep and dream."],
+["No lo digo para convencerte, sino para que me entiendas.","I'm not saying it to convince you, but so that you understand me.","Not X but Y = no X, sino Y. Para que + subjunctive."],
+["Al fin y al cabo, nadie tiene la última palabra.","In the end, nobody has the last word.","A lovely rhythm to borrow: al fin y al cabo."],
+["Me quedé con la sensación de que algo me quería decir.","I was left with the feeling that it was trying to tell me something.","Querer decir also means to mean."],
+["Hay que aprender a estar con la duda.","One has to learn to sit with doubt.","Hay que = one must, with no named subject."],
+["A lo mejor estoy equivocada, pero así lo siento.","Maybe I'm wrong, but that's how I feel it.","A lo mejor takes the indicative, unlike quizás."],
+["Quizás el destino sea otra forma de llamar al carácter.","Perhaps fate is another way of naming character.","Quizás + subjunctive. An echo of Heraclitus."],
+["Eso me hace pensar en otra cosa.","That makes me think of something else.","A smooth way to turn a conversation."],
+["¿A qué te refieres exactamente con «alma»?","What exactly do you mean by 'soul'?","Referirse a: the a comes first in the question."],
+["Fue como si el tiempo se hubiera detenido.","It was as if time had stopped.","Como si always takes the past subjunctive."]
+]};
+
+const REPLIES = [
+["pueblo","¿Y tú qué haces por acá en San Pancho?","And what do you do here in San Pancho?",["Llevo tiempo viviendo aquí; soy cocinera y también acompaño procesos de sanación.","Un poco de todo, la verdad. ¿Y tú, eres de aquí?"]],
+["pueblo","¿No quieres quedarte a cenar? Hay mucha comida.","Won't you stay for dinner? There's lots of food.",["¡Ay, qué rico! Me quedo un ratito, gracias.","Te lo agradezco mucho, pero hoy quedé con alguien. ¿Lo dejamos para otro día?"]],
+["pueblo","Oye, ¿supiste lo que pasó anoche en la plaza?","Hey, did you hear what happened last night in the plaza?",["No, ¿qué pasó? Cuéntame.","Algo oí, pero no sé si sea cierto."]],
+["pueblo","Fíjate que no pude ir por ti, se me descompuso el carro.","So, I couldn't come get you, my car broke down.",["No te preocupes. ¿Ya lo llevaste al taller?","Híjole, qué mala suerte. ¿Necesitas que te eche la mano?"]],
+["clinica","La verdad, me da miedo lo que pueda ver.","Honestly, I'm afraid of what I might see.",["Tiene sentido que te dé miedo. ¿Qué es lo que más te preocupa?","Gracias por decírmelo. No vas a estar solo en ningún momento."]],
+["clinica","Ya no sé quién soy sin la sustancia.","I don't know who I am without the substance anymore.",["Eso suena muy hondo. ¿Qué recuerdas de ti antes de todo esto?","No hace falta tener la respuesta hoy. ¿Cómo se siente no saberlo?"]],
+["clinica","¿Por qué me preguntan tanto sobre mi corazón?","Why do you ask me so much about my heart?",["Porque necesitamos saber si este tratamiento es seguro para usted.","Es por su seguridad: hay condiciones que cambian lo que podemos hacer."]],
+["clinica","Mi familia no sabe que estoy aquí.","My family doesn't know I'm here.",["Gracias por la confianza. ¿Hay alguien a quien quiera que avisemos si hace falta?","¿Cómo se siente usted con eso?"]],
+["cocina","¿Qué me recomienda para alguien que no come carne?","What do you recommend for someone who doesn't eat meat?",["Los tacos de hongos con salsa de cacahuate quedan buenísimos.","Le puedo hacer unas enchiladas de calabaza sin lácteos."]],
+["cocina","Se nos acabó el aguacate, jefa. ¿Qué hacemos?","We're out of avocado, boss. What do we do?",["No pasa nada, hacemos una crema de semilla de calabaza.","¿Alguien puede ir corriendo al mercado antes de que cierre?"]],
+["cocina","¿Se lo dejo limpio o entero?","Shall I leave it cleaned or whole?",["Limpio, por favor, pero déjeme la cabeza para un caldo.","Entero está bien, lo voy a hacer a las brasas."]],
+["cocina","¿Y esto cómo se prepara? Nunca lo había probado.","How do you make this? I'd never tried it.",["Es muy fácil: se asa, se muele y se le echa limón.","Es receta de una amiga; el secreto está en tostar bien las semillas."]],
+["hondo","¿Tú crees en el destino?","Do you believe in fate?",["Depende de qué entendamos por destino. ¿Tú cómo lo ves?","Creo que hay patrones, pero también creo que podemos elegir cómo responder."]],
+["hondo","Siento que ese sueño quería decirme algo.","I feel like that dream wanted to tell me something.",["¿Qué fue lo que más se te quedó?","A veces ayuda quedarse con la imagen antes de interpretarla."]],
+["hondo","¿Para qué sirve sufrir?","What is suffering for?",["No sé si sirva para algo, pero a veces nos cambia.","Los budistas dirían que primero hay que verlo de cerca."]],
+["hondo","A mí todo eso de la espiritualidad se me hace puro cuento.","All that spirituality stuff seems like pure make-believe to me.",["Lo entiendo; también hay mucho cuento. ¿Qué es lo que no te convence?","Puede ser. Aunque los cuentos a veces dicen verdades que no caben en otro lado."]]
+];
+
+const TOPICS = [
+["pueblo","Cuenta cómo llegaste a vivir en San Pancho.","Tell how you came to live in San Pancho.",["Todo empezó cuando…","En ese entonces yo…","Lo que no me esperaba era que…"]],
+["pueblo","Describe a un vecino que te cae bien, sin decir su nombre.","Describe a neighbour you like, without naming them.",["Es de esas personas que…","Siempre anda…","Una vez me…"]],
+["pueblo","Cuenta algo vergonzoso que te pasó en español.","Tell about something embarrassing that happened to you in Spanish.",["Quería decir… pero dije…","Todos se quedaron…","¡Qué pena me dio!"]],
+["clinica","Explica qué es la integración a alguien que nunca ha oído la palabra.","Explain integration to someone who has never heard the word.",["No se trata tanto de… sino de…","Imagínate que…","Lo importante es que…"]],
+["clinica","Explica por qué se revisa el corazón antes de un tratamiento.","Explain why the heart is checked before a treatment.",["Antes de empezar, necesitamos…","Hay medicamentos que…","Si encontramos algo raro…"]],
+["clinica","Dale la bienvenida a alguien que acaba de llegar y está nervioso.","Welcome someone who has just arrived and is nervous.",["Qué bueno que llegaste.","Lo primero que vamos a hacer es…","Si en algún momento…"]],
+["cocina","Enseña a preparar tu platillo favorito, paso por paso.","Teach your favourite dish, step by step.",["Primero hay que…","Mientras se cuece…","El truco está en que…"]],
+["cocina","Describe el sabor de algo que extrañas.","Describe the taste of something you miss.",["Sabe a…","Me recuerda a cuando…","Tiene un toque de…"]],
+["cocina","Presenta un menú de tres tiempos a tus comensales.","Present a three-course menu to your guests.",["Para empezar, les preparé…","De plato fuerte…","Y para cerrar…"]],
+["hondo","Cuenta un sueño que no has olvidado.","Tell a dream you haven't forgotten.",["Estaba en un lugar que…","De repente…","Cuando desperté, sentí que…"]],
+["hondo","Cuenta un mito que te gusta y qué te dice hoy.","Tell a myth you love and what it says to you now.",["Cuentan que hace mucho…","Entonces los dioses…","Para mí, la historia habla de…"]],
+["hondo","¿Qué has cambiado de opinión en los últimos diez años?","What have you changed your mind about in the last ten years?",["Antes creía que…","Lo que me hizo cambiar fue…","Ahora pienso que…"]]
+];
+
+const DRILLS = {
+"Pretérito o imperfecto": [
+["Cuando ___ a San Pancho, no conocía a nadie.","llegué",["llegué","llegaba"],"When I arrived in San Pancho, I didn't know anyone.","A single event lands inside a background. The event is preterite."],
+["De niña, siempre ___ con el mar.","soñaba",["soñé","soñaba"],"As a girl, I always dreamed about the sea.","Siempre plus childhood describes a habit, so imperfect."],
+["___ las tres cuando se fue la luz.","Eran",["Fueron","Eran"],"It was three when the power went out.","Telling the time in the past is always imperfect."],
+["Ayer ___ a tu hermana en el mercado. Es muy simpática.","conocí",["conocí","conocía"],"Yesterday I met your sister at the market.","Conocer in the preterite = met. In the imperfect = knew."],
+["No ___ que eras cocinero. ¿Desde cuándo?","sabía",["supe","sabía"],"I didn't know you were a cook. Since when?","Imperfect = didn't know. Supe would mean found out."],
+["Quise abrir la puerta, pero no ___.","pude",["pude","podía"],"I tried to open the door but couldn't.","A specific failed attempt: quise and pude, both preterite."],
+["Mientras yo ___, él ponía la mesa.","cocinaba",["cociné","cocinaba"],"While I was cooking, he was setting the table.","Two parallel ongoing actions: both imperfect."],
+["La ceremonia ___ toda la noche.","duró",["duró","duraba"],"The ceremony lasted all night.","A closed stretch of time, seen as a whole, takes preterite."]
+],
+"Subjuntivo": [
+["Espero que te ___ mejor mañana.","sientas",["sientes","sientas"],"I hope you feel better tomorrow.","Esperar que expresses a wish, so subjunctive."],
+["Creo que ___ razón.","tienes",["tienes","tengas"],"I think you're right.","Creo que asserts something: indicative."],
+["No creo que ___ tarde.","sea",["es","sea"],"I don't think it's late.","Negating the belief removes the assertion: subjunctive."],
+["Cuando ___ a casa, te marco.","llegue",["llego","llegue"],"When I get home, I'll call you.","Cuando + something still in the future: subjunctive."],
+["Cuando ___ a casa, siempre pongo música.","llego",["llego","llegue"],"When I get home, I always put on music.","A habit is a fact, so cuando takes the indicative."],
+["Busco a alguien que ___ de electricidad.","sepa",["sabe","sepa"],"I'm looking for someone who knows about electrics.","The person is not identified yet: subjunctive."],
+["Es verdad que ___ mucho.","ha cambiado",["ha cambiado","haya cambiado"],"It's true that he has changed a lot.","Es verdad que asserts a fact: indicative."],
+["Te lo explico para que lo ___.","entiendas",["entiendes","entiendas"],"I'm explaining so that you understand.","Para que always takes subjunctive."],
+["Me alegra que ___ aquí.","estés",["estás","estés"],"I'm glad you're here.","Even though it's a fact, the emotion about it calls for subjunctive."]
+],
+"Si… y los mundos posibles": [
+["Si ___ más tiempo, aprendería náhuatl.","tuviera",["tendría","tuviera","tengo"],"If I had more time, I'd learn Nahuatl.","Unlikely if: si + past subjunctive, then conditional."],
+["Si llueve, nos ___ en casa.","quedamos",["quedamos","quedaríamos","quedáramos"],"If it rains, we'll stay home.","A real possibility: si + present, then present or future."],
+["Si me hubieras avisado, te ___ esperado.","habría",["habría","había","haya"],"If you'd told me, I would have waited for you.","An unreal past: hubieras + habría (or hubiera) + participle."],
+["Habla como si lo ___ todo.","supiera",["sabe","sepa","supiera"],"He talks as if he knew everything.","Como si always takes the past subjunctive."],
+["Me gustaría que ___ con nosotros.","vinieras",["vengas","vinieras","vienes"],"I'd like you to come with us.","A conditional main verb is usually followed by the past subjunctive."]
+],
+"Pronombres y se": [
+["¿El libro? Ya ___ di a Marta.","se lo",["le lo","se lo","lo le"],"The book? I already gave it to Marta.","Le becomes se in front of lo, la, los, las."],
+["Perdón, ___ olvidó tu nombre.","se me",["me","se me","me se"],"Sorry, I forgot your name.","The accidental se: se + the person affected + verb."],
+["A mis papás ___ encanta el mar.","les",["le","les","los"],"My parents love the sea.","Encantar works like gustar: les matches a mis papás."],
+["¿Las tortillas? ___ en la mesa, porfa.","Ponlas",["Las pon","Ponlas","Ponles"],"The tortillas? Put them on the table, please.","Affirmative commands take the pronoun on the end."],
+["No ___ preocupes por eso.","te",["te","se","le"],"Don't worry about that.","Negative commands put the pronoun before the verb."],
+["Aquí ___ come muy bien.","se",["se","uno se","le"],"You eat very well here.","Impersonal se = you, people, one."]
+],
+"Por o para": [
+["Gracias ___ venir.","por",["por","para"],"Thanks for coming.","Por looks back at the reason."],
+["Este mole es ___ la fiesta.","para",["por","para"],"This mole is for the party.","Para looks forward to the destination or purpose."],
+["Lo necesito ___ el lunes.","para",["por","para"],"I need it by Monday.","A deadline is a destination in time."],
+["Caminamos ___ la playa al atardecer.","por",["por","para"],"We walked along the beach at sunset.","Por for movement through or along."],
+["Lo hice ___ ti, porque no podías.","por",["por","para"],"I did it for you, because you couldn't.","On your behalf or because of you = por."]
+],
+"Ser o estar": [
+["La cena ___ en casa de Lupita.","es",["es","está"],"Dinner is at Lupita's house.","Where an event takes place uses ser."],
+["Este mango ya ___ maduro.","está",["es","está"],"This mango is ripe now.","A state reached through change: estar. Ser maduro = be mature."],
+["¡Qué rica ___ la sopa hoy!","está",["es","está"],"The soup is so good today!","A direct impression of this particular soup: estar."],
+["Mi abuelo ___ muerto desde hace años.","está",["es","está"],"My grandfather has been dead for years.","Spanish treats death as a resulting state: estar muerto."],
+["Ella ___ muy lista; resuelve todo.","es",["es","está"],"She's very clever; she solves everything.","Ser listo = clever. Estar listo = ready."]
+]};
+
+const SCENES = [
+{ id:"tianguis", w:"cocina", title:"En el puesto de pescado", sub:"At the fish stall", start:"a", nodes:{
+ a:{who:"Don Chuy",es:"Buenos días, güera. ¿Qué le vamos a dar?",en:"Good morning, miss. What can we get you?",note:"Güera is a routine market greeting, whatever your colouring.",o:[
+  ["Buenos días. ¿Qué le llegó hoy?","Good morning. What came in today?","Natural and curious. It lets him show off the catch.","b"],
+  ["Buenas. ¿A cómo está el huachinango?","Hi. How much is the red snapper?","Direct and completely normal at a market.","c"],
+  ["Yo quiero un pescado.","I want a fish.","Understandable, but blunt. ¿Me da…? sounds warmer than yo quiero.","b"]]},
+ b:{who:"Don Chuy",es:"Me llegó huachinango, sierra y un pulpo bien fresco.",en:"I got red snapper, sierra and some really fresh octopus.",o:[
+  ["¿Y la sierra es de hoy?","And is the sierra from today?","Polite way to check freshness.","d"],
+  ["¿A cómo me deja el huachinango?","What price would you do on the snapper?","¿A cómo me deja? opens the door to bargaining.","c"]]},
+ c:{who:"Don Chuy",es:"A doscientos cuarenta el kilo. Está fresquecito, mire el ojo.",en:"Two hundred and forty a kilo. It's nice and fresh, look at the eye.",o:[
+  ["¿Me lo deja a doscientos si me llevo dos kilos?","Would you do two hundred if I take two kilos?","Good bargaining: you offer something in return.","e"],
+  ["Está muy caro.","It's very expensive.","It can sound like criticism. Se me hace un poco caro is gentler.","e"],
+  ["Sale, deme uno de un kilo, más o menos.","Okay, give me one of about a kilo.","Sale = deal, okay. Very Mexican.","f"]]},
+ d:{who:"Don Chuy",es:"De esta mañana, se lo juro. La sacó mi compadre a las cinco.",en:"From this morning, I swear. My buddy landed it at five.",o:[
+  ["Entonces deme un kilo, para ceviche.","Then give me a kilo, for ceviche.","Saying what it's for gets you a better cut.","f"],
+  ["¿Usted cómo la prepara?","How do you prepare it?","The best question at any market.","g"]]},
+ e:{who:"Don Chuy",es:"Uy, no me sale. Pero se lo dejo a doscientos veinte y le regalo la cabeza pa'l caldo.",en:"Oof, I'd lose money. But I'll do two-twenty and throw in the head for stock.",note:"Pa'l = para el, at full speaking speed.",o:[
+  ["¡Sale! Se lo agradezco.","Deal! I appreciate it.","Warm and quick. Relationship built.","f"],
+  ["Ándele pues, con la cabeza.","All right then, with the head.","Ándele pues seals it like a local.","f"]]},
+ f:{who:"Don Chuy",es:"¿Se lo dejo entero o se lo limpio?",en:"Shall I leave it whole or clean it?",o:[
+  ["Límpiemelo, por favor, y sin espinas si se puede.","Clean it for me, please, and boneless if possible.","Limpie + me + lo: a stacked command, nicely done.","z"],
+  ["Entero está bien. Lo voy a hacer a las brasas.","Whole is fine. I'm going to grill it over coals.","A las brasas = over the coals.","z"]]},
+ g:{who:"Don Chuy",es:"Con limón, chile, zanahoria rallada y tostada. No tiene pierde.",en:"With lime, chile, grated carrot and a tostada. You can't go wrong.",note:"No tiene pierde = you can't miss.",o:[
+  ["Se me antojó. Deme un kilo, porfa.","Now I'm craving it. Give me a kilo, please.","Se me antojó: the craving came to you.","f"]]},
+ z:{end:true,es:"Don Chuy envuelve el pescado: «Que le vaya bien, güera. Aquí la espero el viernes».",en:"Don Chuy wraps the fish: 'Take care, miss. I'll see you here on Friday.'"}
+}},
+{ id:"fiesta", w:"pueblo", title:"La posada de la vecina", sub:"The neighbour's posada", start:"a", nodes:{
+ a:{who:"Lupita",es:"¡Vecina! Qué bueno que se animó. Pásele, pásele. ¿Ya cenó?",en:"Neighbour! So glad you decided to come. Come in. Have you eaten?",note:"Animarse a = to decide to go for it.",o:[
+  ["Gracias por invitarme, Lupita. Traje un postre.","Thanks for inviting me, Lupita. I brought a dessert.","Gracias por + infinitive. And you brought dessert.","b"],
+  ["Todavía no, y huele riquísimo.","Not yet, and it smells delicious.","A compliment and an acceptance in one.","b"],
+  ["No, estoy bien, gracias.","No, I'm fine, thanks.","Polite, but refusing food at once can feel cool. Un poquito, gracias keeps the door open.","c"]]},
+ b:{who:"Lupita",es:"¡Ay, no se hubiera molestado! Mire, le presento a mi primo Beto.",en:"Oh, you shouldn't have! Look, this is my cousin Beto.",note:"No se hubiera molestado is the ritual reply to a gift.",o:[
+  ["Mucho gusto, Beto. ¿Usted también vive aquí?","Nice to meet you, Beto. Do you live here too?","Starting with usted is safe. He can switch it.","d"],
+  ["¡Qué onda, Beto!","Hey, Beto!","Friendly. Fine at a party if he's around your age.","d"]]},
+ c:{who:"Lupita",es:"¿Cómo que no? Aunque sea un tamalito. Hay de rajas, sin carne.",en:"What do you mean, no? Just one little tamale. There are chile ones, no meat.",o:[
+  ["Bueno, ya me convenció. Uno de rajas.","Okay, you've convinced me. One with rajas.","Giving in gracefully is part of the dance.","b"],
+  ["¿Llevan manteca? Es que no como carne.","Do they have lard? It's just that I don't eat meat.","Es que… softens an explanation.","b"]]},
+ d:{who:"Beto",es:"Háblame de tú, no manches. Oye, ¿y no extrañas tu tierra?",en:"Call me tú, come on. So, don't you miss where you're from?",o:[
+  ["A veces, pero aquí me siento en casa.","Sometimes, but I feel at home here.","Simple and open.","e"],
+  ["Más que el lugar, extraño a la gente.","More than the place, I miss the people.","Más que X, Y gives you a more nuanced answer. Note the personal a.","e"],
+  ["Es una larga historia. ¿Tienes tiempo?","It's a long story. Do you have time?","A playful invitation.","f"]]},
+ e:{who:"Beto",es:"Te entiendo. Yo viví ocho años en Chicago y nunca me acostumbré al frío.",en:"I get it. I lived in Chicago for eight years and never got used to the cold.",o:[
+  ["¿Y qué fue lo que te hizo regresar?","And what made you come back?","A question that invites a story.","f"],
+  ["No me imagino. ¿Qué era lo que más extrañabas?","I can't imagine. What did you miss most?","Imperfect extrañabas for an ongoing feeling.","f"]]},
+ f:{who:"Beto",es:"Uf, para eso necesitamos otro ponche. ¿Te traigo uno?",en:"Phew, for that we need another punch. Shall I bring you one?",o:[
+  ["Va, pero sin piquete.","Sure, but without the kick.","Con piquete = with a shot of alcohol.","z"],
+  ["Órale, y me cuentas todo.","Go on, and you'll tell me everything.","The present as a friendly command.","z"]]},
+ z:{end:true,es:"Afuera empieza la piñata. Lupita te guarda tres tamales para mañana.",en:"Outside, the piñata starts. Lupita sets aside three tamales for you for tomorrow."}
+}},
+{ id:"intake", w:"clinica", title:"La primera entrevista", sub:"A first intake conversation", start:"a", nodes:{
+ a:{who:"Andrés",es:"Buenas tardes. Perdón, estoy un poco nervioso.",en:"Good afternoon. Sorry, I'm a bit nervous.",o:[
+  ["Es normal. Tómese su tiempo, no hay prisa.","That's normal. Take your time, there's no rush.","Usted plus an unhurried tone.","b"],
+  ["Gracias por decírmelo. ¿Quiere un vaso de agua antes de empezar?","Thank you for telling me. Would you like a glass of water before we start?","You receive the feeling and offer something concrete.","b"],
+  ["No esté nervioso.","Don't be nervous.","Correct grammar (negative usted command), but it can shut the feeling down.","b"]]},
+ b:{who:"Andrés",es:"Gracias. Es que ya lo intenté dos veces y recaí. No quiero fallarle a mi familia otra vez.",en:"Thank you. It's just that I've tried twice and relapsed. I don't want to let my family down again.",o:[
+  ["Suena a que ha cargado con mucho. ¿Qué es distinto esta vez?","It sounds like you've carried a lot. What's different this time?","Suena a que… is a natural way to reflect.","c"],
+  ["Una recaída no borra lo que ha avanzado.","A relapse doesn't erase the progress you've made.","Lo que = what, that which.","c"]]},
+ c:{who:"Andrés",es:"Esta vez lo hago por mí. ¿Qué necesitan saber?",en:"This time I'm doing it for me. What do you need to know?",o:[
+  ["Primero, ¿está tomando algún medicamento, aunque sea sin receta?","First, are you taking any medication, even over the counter?","Aunque sea = even if it's only.","d"],
+  ["Necesito que me cuente todo lo que ha tomado este último mes.","I need you to tell me everything you've taken this past month.","Necesito que + subjunctive (cuente).","d"]]},
+ d:{who:"Andrés",es:"Pues… tomo unas pastillas para dormir. No sé si importe.",en:"Well… I take some sleeping pills. I don't know if it matters.",o:[
+  ["Sí importa, y qué bueno que lo menciona. ¿Sabe cómo se llaman?","It does matter, and I'm glad you mention it. Do you know what they're called?","Sí as emphasis: it does matter.","e"],
+  ["¿Me puede traer la caja? Así no se nos escapa nada.","Could you bring me the box? That way nothing slips past us.","Se nos escapa: the accidental se again.","e"]]},
+ e:{who:"Andrés",es:"Las traigo en la mochila. ¿Eso quiere decir que no me van a aceptar?",en:"I have them in my backpack. Does that mean you won't accept me?",o:[
+  ["Todavía no lo sé. Quiero revisarlo con el equipo médico antes de decirle algo.","I don't know yet. I want to go over it with the medical team before telling you anything.","Honest, clear, no false promise.","f"],
+  ["No quiere decir eso. Quiere decir que tenemos que revisarlo con cuidado.","It doesn't mean that. It means we have to look at it carefully.","Querer decir = to mean. Useful symmetry.","f"]]},
+ f:{who:"Andrés",es:"Está bien. Prefiero que me hable derecho.",en:"Okay. I'd rather you were straight with me.",note:"Hablar derecho = talk straight. Prefiero que + subjunctive.",o:[
+  ["Así va a ser. Le repito lo que entendí, y usted me corrige.","That's how it will be. I'll repeat what I understood and you correct me.","Teach-back in one sentence.","z"]]},
+ z:{end:true,es:"Andrés saca la caja y respira hondo. «Gracias por no regañarme», dice.",en:"Andrés takes out the box and breathes deeply. 'Thank you for not telling me off,' he says."}
+}},
+{ id:"sueno", w:"hondo", title:"Café con un sueño", sub:"Coffee with a dream", start:"a", nodes:{
+ a:{who:"Inés",es:"Anoche tuve un sueño rarísimo. Un venado me hablaba, pero no le entendía.",en:"Last night I had the strangest dream. A deer was talking to me, but I couldn't understand it.",o:[
+  ["¿Y qué sentías mientras te hablaba?","And what did you feel while it was speaking?","Imperfect sentías keeps you inside the dream.","b"],
+  ["¿Qué crees que signifique?","What do you think it means?","Open question with subjunctive.","c"],
+  ["Eso significa que buscas un guía.","That means you're looking for a guide.","Clear Spanish, but it closes the image quickly. A lo mejor… would leave space.","c"]]},
+ b:{who:"Inés",es:"Calma. Y también tristeza, como si se estuviera despidiendo.",en:"Calm. And also sadness, as if it were saying goodbye.",note:"Como si + past subjunctive: estuviera.",o:[
+  ["¿A quién te recuerda esa despedida?","Who does that goodbye remind you of?","Recordar a: note the a at the front.","d"],
+  ["Qué imagen tan fuerte. Quédate un rato con ella.","What a powerful image. Stay with it a while.","Qué + noun + tan + adjective.","d"]]},
+ c:{who:"Inés",es:"No sé. Mi abuela decía que los animales traen recados.",en:"I don't know. My grandmother used to say that animals bring messages.",note:"Recado = message or errand.",o:[
+  ["¿Y tú le creías?","And did you believe her?","Creerle a alguien = believe someone.","d"],
+  ["En muchas culturas el venado es un mensajero, ¿no?","In many cultures the deer is a messenger, isn't it?","¿No? turns a claim into an invitation.","d"]]},
+ d:{who:"Inés",es:"Ahora que lo dices, ella murió en estas fechas. No me había dado cuenta.",en:"Now that you say it, she died around this time of year. I hadn't realized.",o:[
+  ["Lo siento mucho. ¿Cómo era ella?","I'm so sorry. What was she like?","¿Cómo era? asks for the person, not her looks alone.","e"],
+  ["A veces el cuerpo se acuerda antes que uno.","Sometimes the body remembers before we do.","Acordarse de = to remember. Uno = one.","e"]]},
+ e:{who:"Inés",es:"Terca, chistosa… cantaba mientras molía el maíz. Tal vez solo quería que la recordara.",en:"Stubborn, funny… she sang while grinding corn. Maybe she just wanted me to remember her.",o:[
+  ["Pues ya la trajiste a la mesa.","Well, now you've brought her to the table.","Quiet and warm.","z"],
+  ["¿Te acuerdas de alguna de sus canciones?","Do you remember any of her songs?","An opening for a story.","z"]]},
+ z:{end:true,es:"Inés tararea algo bajito. El café ya se enfrió y a nadie le importa.",en:"Inés hums something softly. The coffee has gone cold and nobody minds. That's sobremesa."}
+}}
+];
+
+</script>
+<script>
+"use strict";
+const KEY="sobremesa-v1",DAY=864e5,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let S={cards:{},mine:[],rate:1,voice:"",dir:"speak",world:"all"};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+const deck=()=>{const a=[];for(const w in CARDS)CARDS[w].forEach((c,i)=>a.push({id:w+i,w,es:c[0],en:c[1],note:c[2]}));
+ S.mine.forEach(c=>a.push({id:c.id,w:"mias",es:c.es,en:c.en,note:c.note||""}));return a};
+const inW=(w,sel=S.world)=>sel==="all"||w===sel;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const due=sel=>deck().filter(c=>inW(c.w,sel)&&S.cards[c.id]&&S.cards[c.id].d<=Date.now());
+const fresh=sel=>deck().filter(c=>inW(c.w,sel)&&!S.cards[c.id]);
+
+/* voice */
+let voices=[];
+const loadV=()=>{voices=("speechSynthesis"in window)?speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)):[]};
+loadV();if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=loadV;
+const pickV=()=>voices.find(v=>v.voiceURI===S.voice)||voices.find(v=>/es[-_]MX/i.test(v.lang))||voices.find(v=>/es[-_](US|419)/i.test(v.lang))||voices[0];
+function say(t,r){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=pickV();u.lang=v?v.lang:"es-MX";if(v)u.voice=v;u.rate=r||S.rate;speechSynthesis.speak(u)}
+const hush=()=>{if("speechSynthesis"in window)speechSynthesis.cancel()};
+
+/* recording: stays in memory on this device */
+let rec=null,clip="",recMsg="",recToken=0;
+function dropClip(){recToken++;if(rec){try{rec.stop()}catch(e){}rec=null}if(clip)URL.revokeObjectURL(clip);clip="";recMsg="";heard=null;if(sr){try{sr.abort()}catch(e){}sr=null}}
+async function toggleRec(){
+ if(rec){rec.stop();return}
+ hush();dropClip();const tok=recToken;
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(tok!==recToken){st.getTracks().forEach(t=>t.stop());return}
+  const parts=[],r=new MediaRecorder(st);rec=r;
+  r.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  r.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(tok!==recToken)return;rec=null;clip=URL.createObjectURL(new Blob(parts,{type:r.mimeType}));draw()};
+  r.start()}catch(e){recMsg="The microphone isn't available here. You can still practise aloud. If you blocked it, allow it in your browser's site settings."}
+ draw()}
+const recUI=()=>`<div class="row even"><button data-a="rec" class="${rec?"live":"main"}">${rec?"Stop recording":clip?"Record again":"Record yourself"}</button></div>${clip?`<audio controls src="${clip}"></audio>`:""}${recMsg?`<p class="small soft">${recMsg}</p>`:""}`;
+
+/* optional speech check */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let sr=null,heard=null;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
+function check(target){if(sr){sr.stop();return}hush();heard=null;const r=new SR();sr=r;r.lang="es-MX";
+ r.onresult=e=>{if(sr===r)heard={t:e.results[0][0].transcript}};
+ r.onerror=e=>{if(sr===r&&e.error!=="aborted")heard={err:e.error==="no-speech"?"I didn't catch anything.":"The speech check isn't available right now. Recording still works."}};
+ r.onend=()=>{if(sr===r){sr=null;draw()}};try{r.start()}catch(e){sr=null;heard={err:"The speech check couldn't start."}}draw()}
+function heardUI(target){if(!SR)return"";let out=`<div class="row even"><button data-a="check" class="${sr?"live":""}">${sr?"Listening… tap to finish":"Check my words"}</button></div>`;
+ if(heard&&heard.err)out+=`<p class="small soft">${heard.err}</p>`;
+ if(heard&&heard.t){const h=norm(heard.t);out+=`<p>${target.split(/\s+/).map(w=>{const n=norm(w);if(!n.length)return esc(w);const k=h.indexOf(n[0]);if(k>-1)h.splice(k,1);return`<span class="${k>-1?"hit":"miss"}">${esc(w)}</span>`}).join(" ")}</p><p class="small soft">Heard: ${esc(heard.t)}. Underlined words didn't come through; that can be the recogniser as easily as you.</p>`}
+ return out}
+
+/* state */
+let tab="hoy",q=[],shown=false,doneN=0,spk={m:null},scene=null,dr=null;
+const listen=t=>`<div class="row"><button data-a="say" data-t="${esc(t)}">Listen</button><button data-a="say" data-r=".65" data-t="${esc(t)}">Slowly</button><button data-a="say" data-r="1.25" data-t="${esc(t)}">Street speed</button></div>`;
+const chips=(withMine=true)=>`<div class="chips" role="group" aria-label="Theme">${["all",...Object.keys(WORLDS)].filter(w=>w!=="mias"||(withMine&&S.mine.length)).map(w=>`<button data-a="world" data-w="${w}" aria-pressed="${S.world===w}">${w==="all"?"Todo":WORLDS[w].name}</button>`).join("")}</div>`;
+const IC={hoy:'<path d="M4 11l8-7 8 7v9H4z"/>',cards:'<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 012 2v10"/>',speak:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',scenes:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>',drills:'<path d="M5 19l1-4L16 5l3 3L9 18zM13 8l3 3"/>'};
+const TABS=[["hoy","Inicio"],["cards","Tarjetas"],["speak","Hablar"],["scenes","Escenas"],["drills","Gramática"]];
+function picado(){const c=["var(--bugambilia)","var(--sol)","var(--sea)","var(--leaf)","var(--dusk)"];let s="";for(let i=0;i<6;i++){const x=4+i*66;
+ s+=`<path fill-rule="evenodd" fill="${c[i%5]}" d="M${x} 7h60v44l-7.5 7-7.5-7-7.5 7-7.5-7-7.5 7-7.5-7-7.5 7-7.5-7z M${x+30} 14l5 9-5 9-5-9z M${x+15} 20l4 6-4 6-4-6z M${x+45} 20l4 6-4 6-4-6z M${x+22} 37a3 3 0 106 0 3 3 0 10-6 0z M${x+34} 37a3 3 0 106 0 3 3 0 10-6 0z M${x+10} 40a2 2 0 104 0 2 2 0 10-4 0z M${x+46} 40a2 2 0 104 0 2 2 0 10-4 0z"/>`}
+ return`<svg class="picado" viewBox="0 0 400 62" aria-hidden="true"><path d="M0 6h400" stroke="var(--soft)" stroke-width="1.5"/>${s}</svg>`}
+
+const V={
+hoy(){const d=due("all").length;return picado()+`<div class="head"><h1>Sobremesa</h1><button data-a="tab" data-v="more">Ajustes</button></div>
+<p class="soft">The talk that lingers after the meal is over.</p>
+<button class="main wide" data-a="start" data-w="all">${d?`Review ${d} phrase${d>1?"s":""}`:"Start with some phrases"}</button>
+<button class="wide" data-a="surprise">Surprise me with something to say</button>
+<h2>Choose a world</h2>${Object.keys(CARDS).map(w=>{const k=deck().filter(c=>c.w===w),n=k.filter(c=>S.cards[c.id]).length;return`<button class="world" data-a="start" data-w="${w}"><i style="background:${WORLDS[w].color}"></i><span><b>${WORLDS[w].name}</b><span class="small soft">${WORLDS[w].en}</span></span><span class="small soft">${n} of ${k.length} met</span></button>`}).join("")}
+<button class="wide" data-a="tab" data-v="add">Add a phrase you heard</button>`},
+
+cards(){let o=`<h1>Tarjetas</h1>`+chips()+`<div class="row even"><button data-a="dir" data-v="speak" class="${S.dir==="speak"?"ok":""}">See English, say it</button><button data-a="dir" data-v="listen" class="${S.dir==="listen"?"ok":""}">Hear it, understand it</button></div>`;
+ const c=q[0];
+ if(!c){const f=fresh().length,d=due().length;return o+`<div class="panel"><p class="es">${doneN?"¡Listo!":"¿Empezamos?"}</p><p>${doneN?`${doneN} answered. `:""}${d} due to return, ${f} not met yet.</p>${f||d?`<button class="main wide" data-a="start" data-w="${S.world}">${d?"Review":"Meet 10 new phrases"}</button>`:`<button class="wide" data-a="again">Practise some anyway</button>`}</div>`}
+ o+=`<p class="small soft">${q.length} left · ${WORLDS[c.w].name}</p><div class="panel">`;
+ if(!shown)o+=S.dir==="speak"?`<p class="es">${esc(c.en)}</p><p class="soft">Say it aloud in Spanish.</p>`:`<p class="es">Escucha…</p><p class="soft">What did they say?</p>${listen(c.es)}`;
+ else o+=`<p class="es" lang="es">${esc(c.es)}</p><p>${esc(c.en)}</p>${listen(c.es)}${c.note?`<p class="note">${esc(c.note)}</p>`:""}`;
+ o+=`</div>`;
+ return o+(shown?`<p class="small soft">How did it come?</p><div class="row even">${["Not yet","Hard","Good","Easy"].map((t,i)=>`<button data-a="grade" data-g="${i}">${t}</button>`).join("")}</div>`:`<button class="main wide" data-a="show">Show the Spanish</button>`)},
+
+speak(){let o=`<h1>Hablar</h1>`;
+ if(!spk.m)return o+`<p class="soft">Recordings stay on your device and vanish when you move on.</p>
+ <button class="wide" data-a="spk" data-m="shadow"><b>Sombra</b><br><span class="soft">Hear a phrase, copy its music, compare</span></button>
+ <button class="wide" data-a="spk" data-m="reply"><b>Respuesta rápida</b><br><span class="soft">Someone speaks to you. Answer.</span></button>
+ <button class="wide" data-a="spk" data-m="topic"><b>Cuéntame</b><br><span class="soft">Talk for a minute or two on one thing</span></button>`;
+ o+=`<div class="row"><button data-a="spk" data-m="">All speaking</button></div>`+chips(spk.m==="shadow");const x=spk.x;
+ if(!x)return o+`<p>Nothing here for this theme.</p>`;
+ if(spk.m==="shadow")o+=`<div class="panel"><p class="es" lang="es">${esc(x.es)}</p><p class="soft">${esc(x.en)}</p>${listen(x.es)}${recUI()}${heardUI(x.es)}</div>`;
+ if(spk.m==="reply")o+=`<div class="panel">${spk.txt?`<p class="es" lang="es">${esc(x[1])}</p><p class="soft">${esc(x[2])}</p>`:`<p class="es">Te están hablando…</p>`}${listen(x[1])}${spk.txt?"":`<button data-a="txt">Show the words</button>`}${recUI()}${spk.mod?`<div class="note"><p>Two ways it could go:</p>${x[3].map(m=>`<p lang="es"><b>${esc(m)}</b></p><button data-a="say" data-t="${esc(m)}">Listen</button><p></p>`).join("")}</div>`:`<button data-a="mod">Show possible answers</button>`}</div>`;
+ if(spk.m==="topic")o+=`<div class="panel"><p class="es" lang="es">${esc(x[1])}</p><p class="soft">${esc(x[2])}</p><p class="note">Openers to lean on:<br><span lang="es">${x[3].map(esc).join("<br>")}</span></p>${recUI()}</div>`;
+ return o+`<button class="main wide" data-a="next">Another one</button>`},
+
+scenes(){if(!scene)return`<h1>Escenas</h1><p class="soft">Say your line aloud before you tap it. Different choices lead to different conversations.</p>${SCENES.map((s,i)=>`<button class="world" data-a="scene" data-i="${i}"><i style="background:${WORLDS[s.w].color}"></i><span><b>${s.title}</b><span class="small soft">${s.sub}</span></span><span></span></button>`).join("")}`;
+ const s=SCENES[scene.i];let o=`<div class="row"><button data-a="scene" data-i="">All scenes</button></div><h1>${s.title}</h1>`;
+ scene.path.forEach((p,k)=>{const n=s.nodes[p.k],last=k===scene.path.length-1;
+  o+=`<div class="panel">${n.end?"":`<p class="small soft">${n.who}</p>`}<p class="${last?"es":""}" lang="es">${n.es}</p>${last?listen(n.es):""}${scene.en||n.end?`<p class="soft">${n.en}</p>`:""}${n.note&&last?`<p class="note">${n.note}</p>`:""}</div>`;
+  if(p.c!=null){const c=n.o[p.c];o+=`<div class="me"><p lang="es">${c[0]}</p></div><p class="fb">${c[2]}</p>`}
+  else if(!n.end)o+=n.o.map((c,j)=>`<button class="wide" data-a="pick" data-j="${j}"><span lang="es">${c[0]}</span>${scene.en?`<br><span class="small soft">${c[1]}</span>`:""}</button>`).join("");
+  else o+=`<button class="main wide" data-a="scene" data-i="${scene.i}">Play it differently</button>`});
+ return o+`<button data-a="en">${scene.en?"Hide English":"Show English"}</button>`},
+
+drills(){if(!dr)return`<h1>Gramática</h1><p class="soft">Short sentences, with the reason behind each answer.</p>${Object.keys(DRILLS).map(k=>`<button class="wide" data-a="drill" data-k="${esc(k)}"><b>${k}</b> <span class="soft">· ${DRILLS[k].length}</span></button>`).join("")}<button class="main wide" data-a="drill" data-k="*">Mix them all</button>`;
+ let o=`<div class="row"><button data-a="drill" data-k="">All topics</button></div>`;const d=dr.q[dr.i];
+ if(!d)return o+`<div class="panel"><p class="es">${dr.ok} of ${dr.q.length}</p>${dr.bad.length?`<p>These are worth another look:</p>${dr.bad.map(b=>`<p lang="es"><b>${b[0].replace("___",b[1])}</b><br><span class="soft" lang="en">${b[4]}</span></p>`).join("")}<button class="main wide" data-a="redo">Try those again</button>`:"<p>¡Todo bien!</p>"}</div>`;
+ const f=d[0].replace("___",d[1]);
+ o+=`<p class="small soft">${dr.i+1} of ${dr.q.length}</p><div class="panel"><p class="es" lang="es">${dr.p?f:d[0].replace("___","＿＿＿")}</p><p class="soft">${d[3]}</p><div class="row even">${dr.o.map(x=>`<button data-a="ans" data-x="${x}" ${dr.p?"disabled":""} class="${dr.p?(x===d[1]?"ok":x===dr.p?"no":""):""}">${x}${dr.p&&x===d[1]?" ✓":""}</button>`).join("")}</div>${dr.p?`<p class="note">${d[4]}</p>${listen(f)}`:""}</div>`;
+ return o+(dr.p?`<button class="main wide" data-a="dnext">Next</button>`:"")},
+
+add(){return`<div class="row"><button data-a="tab" data-v="hoy">Home</button></div><h1>Mis frases</h1><p class="soft">For the things people actually say to you.</p>
+<label for="aes">Spanish</label><input id="aes" lang="es" autocomplete="off"><label for="aen">Meaning</label><input id="aen" autocomplete="off"><label for="ano">Note, or where you heard it (optional)</label><input id="ano" autocomplete="off"><p id="amsg" class="small soft" role="status"></p><button class="main wide" data-a="add">Add phrase</button>
+${S.mine.map(c=>`<div class="panel"><b lang="es">${esc(c.es)}</b><p class="soft">${esc(c.en)}</p><button data-a="del" data-id="${esc(c.id)}">Remove</button></div>`).join("")}`},
+
+more(){return`<div class="row"><button data-a="tab" data-v="hoy">Home</button></div><h1>Ajustes</h1>
+<label for="vo">Voice</label><select id="vo">${voices.length?voices.map(v=>`<option value="${esc(v.voiceURI)}" ${pickV()===v?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join(""):"<option>Device default</option>"}</select>
+<label for="ra">Normal speed</label><select id="ra">${[[.8,"Relaxed"],[1,"Natural"],[1.15,"Quick"]].map(r=>`<option value="${r[0]}" ${S.rate==r[0]?"selected":""}>${r[1]}</option>`).join("")}</select>
+<div class="row"><button data-a="say" data-t="Hola, ¿qué tal? Vamos a platicar un rato.">Test the voice</button></div>
+<p class="small soft">Voices come from your phone. A Mexican Spanish voice can usually be added in its text-to-speech or accessibility settings.</p>
+<h2>Your progress</h2><p class="soft">Progress lives only on this device. A backup lets you move it.</p><div class="row"><button data-a="export">Save a backup</button><button data-a="import">Restore a backup</button></div><input type="file" id="file" accept=".json,application/json" hidden><p id="msg" role="status"></p>
+<h2>Privacy</h2><p class="soft">No account, no tracking, no AI. Recordings never leave the device. If "Check my words" appears, it uses your browser's speech service, which may send that audio to Apple or Google.</p>
+<h2>In the clinic</h2><p class="soft">The clinical phrases are for practice. A qualified interpreter is still the safer choice for consent, medication and emergencies.</p>`}
+};
+function draw(top){$("#app").innerHTML=V[tab]();$("#nav").innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" ${tab===t[0]?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t[0]]}</svg>${t[1]}</button>`).join("");if(top)scrollTo(0,0)}
+function start(w){S.world=w;save();q=shuffle(due()).concat(shuffle(fresh()).slice(0,due().length>=20?0:10));shown=false;doneN=0;tab="cards";draw(1);cue()}
+function cue(){if(tab==="cards"&&q[0]&&!shown&&S.dir==="listen")say(q[0].es)}
+function grade(g){const c=q.shift(),k=S.cards[c.id]||{i:0,e:2.3};
+ if(!g){k.i=0;k.e=Math.max(1.4,k.e-.2);k.d=Date.now()+6e4;q.splice(Math.min(3,q.length),0,c)}
+ else{k.i=g===1?Math.max(1,k.i*1.2):g===2?(k.i<1?1:k.i<2?3:k.i*k.e):(k.i<1?4:k.i*k.e*1.3);k.e=Math.max(1.4,Math.min(3,k.e+[0,-.1,0,.12][g]));k.d=Date.now()+k.i*DAY-36e5}
+ S.cards[c.id]=k;save();doneN++;shown=false;draw(1);cue()}
+function nextSpk(){dropClip();hush();const src=spk.m==="shadow"?deck().filter(c=>inW(c.w)):(spk.m==="reply"?REPLIES:TOPICS).filter(x=>inW(x[0]));const pool=src.filter(x=>(x.id||x[1])!==spk.last);const x=(pool.length?pool:src)[Math.random()*(pool.length||src.length)|0];spk={m:spk.m,x,last:x&&(x.id||x[1])};draw(1);if(x&&spk.m==="shadow")say(x.es);if(x&&spk.m==="reply")say(x[1])}
+function setDrill(a){dr={q:shuffle(a),i:0,ok:0,bad:[],p:null};dr.o=dr.q[0]&&shuffle(dr.q[0][2])}
+const A={
+ tab(d){dropClip();hush();tab=d.v;if(d.v==="speak")spk={m:null};if(d.v==="scenes")scene=null;if(d.v==="drills")dr=null;draw(1)},
+ start(d){hush();start(d.w)},surprise(){S.world="all";tab="speak";spk={m:"topic"};nextSpk()},
+ world(d){S.world=d.w;save();if(tab==="speak")nextSpk();else{q=[];doneN=0;draw()}},
+ dir(d){S.dir=d.v;shown=false;save();draw();cue()},show(){shown=true;draw();say(q[0].es)},grade(d){hush();grade(+d.g)},
+ again(){q=shuffle(deck().filter(c=>inW(c.w))).slice(0,10);shown=false;doneN=0;draw(1);cue()},
+ say(d){say(d.t,+d.r||0)},rec:toggleRec,check(){check(spk.x.es)},
+ spk(d){dropClip();hush();spk={m:d.m||null};if(d.m){if(d.m!=="shadow"&&S.world==="mias")S.world="all";nextSpk()}else draw(1)},
+ next:nextSpk,txt(){spk.txt=1;draw()},mod(){spk.mod=1;spk.txt=1;draw()},
+ scene(d){hush();if(d.i==="")scene=null;else{const i=+d.i;scene={i,path:[{k:SCENES[i].start}],en:scene?scene.en:false}}draw(1);if(scene)say(SCENES[scene.i].nodes[SCENES[scene.i].start].es)},
+ pick(d){const s=SCENES[scene.i],p=scene.path[scene.path.length-1];p.c=+d.j;const to=s.nodes[p.k].o[p.c][3];scene.path.push({k:to});draw();const ps=document.querySelectorAll("#app .me");ps[ps.length-1].scrollIntoView({block:"start"});say(s.nodes[to].es)},
+ en(){scene.en=!scene.en;draw()},
+ drill(d){hush();if(!d.k)dr=null;else setDrill(d.k==="*"?Object.values(DRILLS).flat():DRILLS[d.k]);draw(1)},
+ ans(d){const x=dr.q[dr.i];dr.p=d.x;if(d.x===x[1])dr.ok++;else dr.bad.push(x);draw();say(x[0].replace("___",x[1]))},
+ dnext(){hush();dr.i++;dr.p=null;if(dr.q[dr.i])dr.o=shuffle(dr.q[dr.i][2]);draw(1)},redo(){setDrill(dr.bad);draw(1)},
+ add(){const es=$("#aes").value.trim(),en=$("#aen").value.trim();if(!es||!en){$("#amsg").textContent="Add both the Spanish and its meaning.";return}S.mine.unshift({id:"m"+Date.now(),es,en,note:$("#ano").value.trim()});save();draw();$("#amsg").textContent="Added. It will turn up in your cards."},
+ del(d){S.mine=S.mine.filter(c=>c.id!==d.id);delete S.cards[d.id];q=q.filter(c=>c.id!==d.id);save();draw()},
+ export(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="sobremesa-backup.json";a.click();$("#msg").textContent="Backup saved."},
+ import(){$("#file").click()}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset)});
+document.addEventListener("change",async e=>{const t=e.target;if(t.id==="vo"){S.voice=t.value;save()}if(t.id==="ra"){S.rate=+t.value;save()}
+ if(t.id==="file"&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(!o||typeof o.cards!=="object"||!o.cards||!Array.isArray(o.mine))throw 0;S.cards=o.cards;S.mine=o.mine.filter(c=>c&&c.id&&c.es&&c.en);S.rate=+o.rate||1;save();q=[];draw();$("#msg").textContent="Backup restored."}catch(x){$("#msg").textContent="That file isn't a Sobremesa backup. Nothing was changed."}}});
+draw();
+if("serviceWorker"in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
